@@ -1,0 +1,6 @@
+{% if open_record %}
+  <p>Tiene una entrada abierta desde {{ open_record.entry_time.strftime('%H:%M') }}.</p>
+  <form action="/exit" method="post"><button class="btn btn-danger">Registrar Salida</button></form>
+{% else %}
+  <form action="/entry" method="post"><button class="btn btn-success">Registrar Entrada</button></form>
+{% endif %}
